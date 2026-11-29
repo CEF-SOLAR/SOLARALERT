@@ -9,7 +9,7 @@ Run AlertaSolar directly in your browser. No installation required.
 
 
 **Standalone heliophysical observation, probabilistic CME propagation and experimental geo-electrical situational awareness**  
-**Author and project director:** **Carlos Eduardo Francheri** — Geologist; independent SCADA developer specializing in solar photovoltaic applications  
+**Author — Geologist; independent SCADA developer specializing in solar photovoltaic applications  
 **Distribution:** Self-contained HTML5/JavaScript · **License:** MIT for original project code; third-party notices retained  
 **Get the application:** Download the latest versioned `.html` file from the [repository root](https://github.com/CEF-SOLAR/SOLARALERT) · [Version history](CHANGELOG.md)
 
