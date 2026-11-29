@@ -1,6 +1,6 @@
 # AlertaSolar — Public Version History
 
-*Author and project director:* Carlos Eduardo Francheri — Geologist · Independent SCADA developer specializing in solar photovoltaic energy  
+
 *Distribution:* Versioned standalone `.html` files in the [repository root](./) · [README](README.md)
 
 This log records *publicly published versions*, starting with the original public version. Earlier development builds were internal and are not recorded as prior public versions.
