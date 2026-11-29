@@ -3,7 +3,7 @@
 
 ### Run AlertaSolar Online
 
-**[Launch AlertaSolar — Live Application](https://cef-solar.github.io/SOLARALERT/AlertaSolar_V5_EN_5.50.html)**
+**[Launch AlertaSolar — Live Application](https://cef-solar.github.io/SOLARALERT/AlertaSolar_V5_EN_5.60.html)**
 
 Run AlertaSolar directly in your browser. No installation required.
 
