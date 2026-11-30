@@ -10,13 +10,12 @@
   <!-- Etiquetas OpenGraph para vista previa al compartir el enlace -->
   <meta property="og:title" content="AlertaSolar — Heliophysical Observation &amp; Early Warning System">
   <meta property="og:description" content="Open-source SCADA workstation for CME tracking, L1 solar wind telemetry, and 1D geo-electrical susceptibility modeling.">
-  <meta property="og:url" content="https://github.io">
-  <meta property="og:image" content="https://githubusercontent.com">
+  <meta property="og:url" content="https://cef-solar.github.io/SOLARALERT/">
   <meta property="og:type" content="website">
 
   <!-- Respaldo automático si el navegador o rastreador tiene JavaScript desactivado -->
   <noscript>
-    <meta http-equiv="refresh" content="0; url=./AlertaSolar_V5_EN_5.60.html">
+    <meta http-equiv="refresh" content="0; url=./AlertaSolar_V5_EN_5.67.html">
   </noscript>
 
   <style>
@@ -42,16 +41,16 @@
     <h2>AlertaSolar</h2>
     <p id="status">Detecting latest version...</p>
     <noscript>
-      <p><a href="./AlertaSolar_V5_EN_5.60.html">Click here to open AlertaSolar</a></p>
+      <p><a href="./AlertaSolar_V5_EN_5.67.html">Click here to open AlertaSolar</a></p>
     </noscript>
-    <p><small><a href="https://github.com">GitHub Repository &amp; CHANGELOG</a></small></p>
+    <p><small><a href="https://github.com/CEF-SOLAR/SOLARALERT">GitHub Repository &amp; CHANGELOG</a></small></p>
   </div>
 
   <script>
     (async function redirectToLatest() {
       const statusEl = document.getElementById('status');
-      const apiUrl = 'https://github.com';
-      const fallbackFile = 'AlertaSolar_V5_EN_5.60.html';
+      const apiUrl = 'https://api.github.com/repos/CEF-SOLAR/SOLARALERT/contents';
+      const fallbackFile = 'AlertaSolar_V5_EN_5.67.html';
 
       try {
         const response = await fetch(apiUrl, {
