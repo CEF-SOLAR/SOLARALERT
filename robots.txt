@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cef-solar.github.io/SOLARALERT/sitemap.xml
