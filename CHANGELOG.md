@@ -3,9 +3,23 @@
 
 *Distribution:* Versioned standalone `.html` files in the [repository root](./) · [README](README.md)
 
-This log records *publicly published versions*, starting with the original public version. Earlier development builds were internal and are not recorded as prior public versions.
+This log records *publicly published versions*, starting with the original public version. Earlier development builds and intermediate versions between public releases are internal and are not recorded here.
 
 ---
+
+## 5.67 — 2026-11-30
+
+*Distribution:* English-language standalone AlertaSolar HTML, version 5.67, uploaded directly to the repository root.
+*Status:* Public update.
+
+### Added
+
+* **3D Visualization (`ENLIL: SCHEMATIC EXTENSION`):** Added a dedicated schematic projection plane and HUD label (`IMPACT FORECAST / NOT MODEL GEOMETRY`) for events where the NASA DONKI geometric cone does not intersect Earth, yet NASA WSA-ENLIL 3D forecasts a shock/flank arrival (*glancing blow*).
+* **Strict Model Separation:** Preserves the true 3D trajectory of the DONKI cone and keeps the 1D P-DBM engine strictly at `N/A (NO DONKI CONE INTERSECTION)`, avoiding synthetic arrival times while displaying the official ENLIL countdown and risk window.
+
+
+---
+
 
 ## 5.60 — 2026-11-28
 
