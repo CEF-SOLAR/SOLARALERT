@@ -13,10 +13,6 @@
   <meta property="og:url" content="https://cef-solar.github.io/SOLARALERT/">
   <meta property="og:type" content="website">
 
-  <!-- Respaldo automático si el navegador o rastreador tiene JavaScript desactivado -->
-  <noscript>
-    <meta http-equiv="refresh" content="0; url=./AlertaSolar_V5_EN_5.67.html">
-  </noscript>
 
   <style>
     body {
@@ -41,49 +37,80 @@
     <h2>AlertaSolar</h2>
     <p id="status">Detecting latest version...</p>
     <noscript>
-      <p><a href="./AlertaSolar_V5_EN_5.67.html">Click here to open AlertaSolar</a></p>
+      <p>JavaScript is required to run AlertaSolar. Enable it and reload this page.</p>
     </noscript>
     <p><small><a href="https://github.com/CEF-SOLAR/SOLARALERT">GitHub Repository &amp; CHANGELOG</a></small></p>
   </div>
 
   <script>
+    async function selectLatest(list,probe,readCache,saveCache) {
+      function version(name) {
+        if (typeof name !== 'string') return null;
+        const m = /^AlertaSolar_V([1-9]\d*)_EN_([1-9]\d*)\.(\d{2,})\.html$/.exec(name);
+        if (!m || m[1] !== m[2]) return null;
+        const parts = [Number(m[2]),Number(m[3])];
+        return parts.every(Number.isSafeInteger) ? parts : null;
+      }
+      function ordered(names) {
+        return [...new Set(names)].map(name => ({name,parts:version(name)}))
+          .filter(x => x.parts)
+          .sort((a,b) => b.parts[0]-a.parts[0] || b.parts[1]-a.parts[1] || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+          .map(x => x.name);
+      }
+      let candidates;
+      try {
+        const files = await list();
+        if (!Array.isArray(files)) throw new Error('Unexpected API response');
+        candidates = ordered(files.filter(f => f && f.type === 'file').map(f => f.name));
+      } catch (err) {
+        let cached = null;
+        try { cached = readCache(); } catch (_) {}
+        candidates = ordered([cached,'AlertaSolar_V5_EN_5.69.html']);
+      }
+      for (const name of candidates) {
+        try {
+          if (await probe(name)) {
+            try { saveCache(name); } catch (_) {}
+            return name;
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
     (async function redirectToLatest() {
       const statusEl = document.getElementById('status');
-      const apiUrl = 'https://api.github.com/repos/CEF-SOLAR/SOLARALERT/contents';
-      const fallbackFile = 'AlertaSolar_V5_EN_5.67.html';
+      const apiUrl = 'https://api.github.com/repos/CEF-SOLAR/SOLARALERT/contents?ref=main';
+      const cacheKey = 'AlertaSolar.latestPublishedFile';
 
-      try {
-        const response = await fetch(apiUrl, {
-          headers: { 'Accept': 'application/vnd.github.v3+json' },
-          cache: 'no-store'
-        });
-
-        if (!response.ok) {
-          throw new Error('HTTP ' + response.status);
-        }
-
-        const files = await response.json();
-
-        if (!Array.isArray(files)) {
-          throw new Error('Unexpected API response');
-        }
-
-        // Filtra archivos que sigan el patrón AlertaSolar_V[numero]...html
-        const htmlFiles = files
-          .filter(function (f) {
-            return f && f.type === 'file' && /^AlertaSolar_V\d+.*\.html$/i.test(f.name);
-          })
-          .sort(function (a, b) {
-            return b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: 'base' });
+      async function request(url, options) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        try {
+          const response = await fetch(url, {
+            ...options, cache: 'no-store', signal: controller.signal
           });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return options.method === 'HEAD'
+            ? (response.headers.get('content-type') || '').toLowerCase().includes('text/html')
+            : await response.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
 
-        const targetFile = (htmlFiles.length > 0 && htmlFiles[0].name) ? htmlFiles[0].name : fallbackFile;
+      const targetFile = await selectLatest(
+        () => request(apiUrl, { headers: { 'Accept': 'application/vnd.github.v3+json' } }),
+        name => request('./' + name, { method: 'HEAD', redirect: 'error' }),
+        () => localStorage.getItem(cacheKey),
+        name => localStorage.setItem(cacheKey, name)
+      );
 
+      if (targetFile) {
         statusEl.textContent = 'Launching ' + targetFile + '...';
         window.location.replace('./' + targetFile);
-      } catch (err) {
-        statusEl.innerHTML = 'Redirecting to <a href="./' + fallbackFile + '">' + fallbackFile + '</a>...';
-        window.location.replace('./' + fallbackFile);
+      } else {
+        statusEl.textContent = 'No published version could be reached. Please try again or open the repository below.';
       }
     })();
   </script>
