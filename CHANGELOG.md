@@ -7,6 +7,18 @@ This log records *publicly published versions*, starting with the original publi
 
 ---
 
+## 5.69 — 2026-12-02
+
+*Distribution:* English-language standalone AlertaSolar HTML, version 5.69, uploaded directly to the repository root.
+*Status:* Public update.
+
+### Changed
+
+* **NTFY Notification System:** Introduced persistent, email-independent station identifiers with redundant localStorage and IndexedDB storage and automatic software-update notifications.
+* **PUSH Configuration and QR Pairing:** New-group notices appear only when opening the PUSH panel. Clarified installation and subscription instructions, and aligned and centered both QR codes.
+
+---
+
 ## 5.67 — 2026-11-30
 
 *Distribution:* English-language standalone AlertaSolar HTML, version 5.67, uploaded directly to the repository root.
