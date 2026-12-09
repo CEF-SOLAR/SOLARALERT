@@ -1,4 +1,4 @@
-# AlertaSolar
+# AlertaSolar (SOLARALERT)
 
 
 ### Run AlertaSolar Online
