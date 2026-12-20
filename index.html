@@ -1,8 +1,62 @@
+---
+layout: null
+---
+{%- assign latest_file = '' -%}
+{%- assign latest_version = '' -%}
+{%- assign latest_parts = '' | split: '.' -%}
+{%- for file in site.static_files -%}
+  {%- assign root_path = '/' | append: file.name -%}
+  {%- unless file.path == root_path and file.extname == '.html' -%}
+    {%- continue -%}
+  {%- endunless -%}
+  {%- assign fields = file.basename | split: '_' -%}
+  {%- unless fields.size == 4 and fields[0] == 'AlertaSolar' and fields[2] == 'EN' -%}
+    {%- continue -%}
+  {%- endunless -%}
+  {%- assign version = fields[3] -%}
+  {%- assign parts = version | split: '.' -%}
+  {%- assign roundtrip = parts | join: '.' -%}
+  {%- assign major = parts[0] | plus: 0 -%}
+  {%- assign major_label = 'V' | append: parts[0] -%}
+  {%- assign non_digits = version | remove: '.' | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' -%}
+  {%- if roundtrip != version or non_digits != '' or version contains '..' or major < 1 or fields[1] != major_label -%}
+    {%- continue -%}
+  {%- endif -%}
+
+  {%- assign take = false -%}
+  {%- if latest_file == '' -%}
+    {%- assign take = true -%}
+  {%- else -%}
+    {%- assign count = parts.size -%}
+    {%- if latest_parts.size > count -%}
+      {%- assign count = latest_parts.size -%}
+    {%- endif -%}
+    {%- assign last = count | minus: 1 -%}
+    {%- for i in (0..last) -%}
+      {%- assign candidate = parts[i] | default: 0 | plus: 0 -%}
+      {%- assign current = latest_parts[i] | default: 0 | plus: 0 -%}
+      {%- if candidate > current -%}
+        {%- assign take = true -%}
+        {%- break -%}
+      {%- elsif candidate < current -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if take -%}
+    {%- assign latest_file = file.name -%}
+    {%- assign latest_version = version -%}
+    {%- assign latest_parts = parts -%}
+  {%- endif -%}
+{%- endfor %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% if latest_file != '' -%}
+  <meta http-equiv="refresh" content="0;url=./{{ latest_file }}">
+  {%- endif %}
   <title>AlertaSolar (SOLARALERT) — Heliophysical Observation &amp; CME Tracking System</title>
   <meta name="description" content="Open-source SCADA workstation for probabilistic CME tracking (P-DBM), L1 solar wind telemetry, magnetospheric coupling, and 1D geo-electrical GIC susceptibility modeling (CRUST1.0/LITHO1.0).">
   <meta name="keywords" content="AlertaSolar, SOLARALERT, CME tracking, Space Weather, Heliophysics, SCADA, GIC, P-DBM, NOAA SWPC, NASA DONKI, WSA-ENLIL, CRUST1.0">
@@ -130,8 +184,13 @@
     </header>
 
     <section class="cta-box">
-      <p id="status" role="status">Published build 5.69</p>
-      <a id="launch-btn" class="btn-launch" href="https://cef-solar.github.io/SOLARALERT/AlertaSolar_V5_EN_5.69.html">Launch AlertaSolar 5.69</a>
+      {% if latest_file != '' %}
+      <p id="status" role="status">Opening AlertaSolar {{ latest_version }}…</p>
+      <a id="launch-btn" class="btn-launch" href="./{{ latest_file }}">Launch AlertaSolar {{ latest_version }}</a>
+      {% else %}
+      <p id="status" role="status">No published AlertaSolar build was found.</p>
+      <a id="launch-btn" class="btn-launch" href="https://github.com/CEF-SOLAR/SOLARALERT">Open GitHub Repository</a>
+      {% endif %}
       <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0;">
         Self-contained HTML5/JavaScript application · No installation required
       </p>
@@ -161,71 +220,5 @@
     </footer>
   </main>
 
-  <script>
-    function publishedVersion(name) {
-      if (typeof name !== 'string') return null;
-      const match = /^AlertaSolar_V([1-9]\d*)_EN_([1-9]\d*(?:\.\d+)*)\.html$/.exec(name);
-      if (!match) return null;
-      const parts = match[2].split('.').map(Number);
-      if (parts[0] !== Number(match[1]) || !parts.every(Number.isSafeInteger)) return null;
-      return { name, parts, label: match[2] };
-    }
-
-    function newestFirst(a, b) {
-      const length = Math.max(a.parts.length, b.parts.length);
-      for (let i = 0; i < length; i++) {
-        const difference = (b.parts[i] ?? 0) - (a.parts[i] ?? 0);
-        if (difference) return difference;
-      }
-      return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
-    }
-
-    async function request(url, options) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000);
-      try {
-        const response = await fetch(url, {
-          ...options, cache: 'no-store', signal: controller.signal
-        });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        return options.method === 'HEAD'
-          ? (response.headers.get('content-type') || '').toLowerCase().includes('text/html')
-          : await response.json();
-      } finally {
-        clearTimeout(timeout);
-      }
-    }
-
-    (async function prepareLauncher() {
-      const status = document.getElementById('status');
-      const launch = document.getElementById('launch-btn');
-      const api = 'https://api.github.com/repos/CEF-SOLAR/SOLARALERT/contents/?ref=main';
-      const pages = 'https://cef-solar.github.io/SOLARALERT/';
-      status.textContent = 'Checking the latest published build…';
-
-      try {
-        const files = await request(api, { headers: { Accept: 'application/vnd.github+json' } });
-        if (!Array.isArray(files)) throw new Error('Build list unavailable');
-        const candidates = files.filter(file => file && file.type === 'file')
-          .map(file => publishedVersion(file.name)).filter(Boolean).sort(newestFirst);
-
-        for (const candidate of candidates) {
-          const url = new URL(candidate.name, pages).href;
-          let published = false;
-          try { published = await request(url, { method: 'HEAD', redirect: 'error' }); }
-          catch (_) {}
-          if (!published) continue;
-
-          status.textContent = 'Opening AlertaSolar ' + candidate.label + '…';
-          launch.href = url;
-          launch.textContent = 'Launch AlertaSolar ' + candidate.label;
-          window.location.replace(url);
-          return;
-        }
-      } catch (_) {}
-
-      status.textContent = 'Automatic version check unavailable. Use the verified fallback or open the repository.';
-    })();
-  </script>
 </body>
 </html>
