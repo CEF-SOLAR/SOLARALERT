@@ -1,0 +1,221 @@
+{%- assign latest_file = '' -%}
+{%- assign latest_version = '' -%}
+{%- assign latest_parts = '' | split: '.' -%}
+{%- for file in site.static_files -%}
+  {%- assign root_path = '/' | append: file.name -%}
+  {%- unless file.path == root_path and file.extname == '.html' -%}
+    {%- continue -%}
+  {%- endunless -%}
+  {%- assign fields = file.basename | split: '_' -%}
+  {%- unless fields.size == 4 and fields[0] == 'AlertaSolar' and fields[2] == 'EN' -%}
+    {%- continue -%}
+  {%- endunless -%}
+  {%- assign version = fields[3] -%}
+  {%- assign parts = version | split: '.' -%}
+  {%- assign roundtrip = parts | join: '.' -%}
+  {%- assign major = parts[0] | plus: 0 -%}
+  {%- assign major_label = 'V' | append: parts[0] -%}
+  {%- assign non_digits = version | remove: '.' | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' -%}
+  {%- if roundtrip != version or non_digits != '' or version contains '..' or major < 1 or fields[1] != major_label -%}
+    {%- continue -%}
+  {%- endif -%}
+
+  {%- assign take = false -%}
+  {%- if latest_file == '' -%}
+    {%- assign take = true -%}
+  {%- else -%}
+    {%- assign count = parts.size -%}
+    {%- if latest_parts.size > count -%}
+      {%- assign count = latest_parts.size -%}
+    {%- endif -%}
+    {%- assign last = count | minus: 1 -%}
+    {%- for i in (0..last) -%}
+      {%- assign candidate = parts[i] | default: 0 | plus: 0 -%}
+      {%- assign current = latest_parts[i] | default: 0 | plus: 0 -%}
+      {%- if candidate > current -%}
+        {%- assign take = true -%}
+        {%- break -%}
+      {%- elsif candidate < current -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if take -%}
+    {%- assign latest_file = file.name -%}
+    {%- assign latest_version = version -%}
+    {%- assign latest_parts = parts -%}
+  {%- endif -%}
+{%- endfor %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% if latest_file != '' -%}
+  <meta http-equiv="refresh" content="0;url=./{{ latest_file }}">
+  {%- endif %}
+  <title>AlertaSolar (SOLARALERT) — Heliophysical Observation &amp; CME Tracking System</title>
+  <meta name="description" content="Open-source SCADA workstation for probabilistic CME tracking (P-DBM), L1 solar wind telemetry, magnetospheric coupling, and 1D geo-electrical GIC susceptibility modeling (CRUST1.0/LITHO1.0).">
+  <meta name="keywords" content="AlertaSolar, SOLARALERT, CME tracking, Space Weather, Heliophysics, SCADA, GIC, P-DBM, NOAA SWPC, NASA DONKI, WSA-ENLIL, CRUST1.0">
+  <meta name="author" content="Carlos Eduardo Francheri">
+  <link rel="canonical" href="https://cef-solar.github.io/SOLARALERT/launch.html">
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="AlertaSolar (SOLARALERT) — Heliophysical Observation &amp; Early Warning System">
+  <meta property="og:description" content="Standalone HTML5/JS space weather SCADA workstation for CME propagation, L1 telemetry, and 1D subsurface geo-electrical modeling.">
+  <meta property="og:url" content="https://cef-solar.github.io/SOLARALERT/launch.html">
+  <meta property="og:image" content="https://githubusercontent.com">
+  <meta property="og:type" content="website">
+
+  <!-- Datos estructurados para Google (sin versión fija) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AlertaSolar (SOLARALERT)",
+    "operatingSystem": "Web Browser (HTML5/JavaScript)",
+    "applicationCategory": "ScientificApplication",
+    "description": "Standalone heliophysical observation, probabilistic CME propagation (P-DBM), and experimental 1D geo-electrical situational awareness SCADA workstation.",
+    "license": "https://opensource.org",
+    "author": {
+      "@type": "Person",
+      "name": "Carlos Eduardo Francheri"
+    },
+    "codeRepository": "https://github.com"
+  }
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      max-width: 760px;
+      width: 100%;
+    }
+    header {
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    h1 {
+      color: #f8fafc;
+      margin-bottom: 8px;
+      font-size: 1.9rem;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      margin-top: 0;
+    }
+    .cta-box {
+      background-color: #111827;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .btn-launch {
+      display: inline-block;
+      background-color: #0284c7;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      margin: 12px 0;
+      transition: background-color 0.2s;
+    }
+    .btn-launch:hover {
+      background-color: #0369a1;
+      text-decoration: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background-color: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      color: #38bdf8;
+      margin-top: 0;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 0;
+    }
+    footer {
+      border-top: 1px solid #1e293b;
+      padding-top: 16px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>AlertaSolar (SOLARALERT)</h1>
+      <p class="subtitle">Heliophysical Observation, Probabilistic CME Tracking &amp; Early Warning SCADA Workstation</p>
+    </header>
+
+    <section class="cta-box">
+      {% if latest_file != '' %}
+      <p id="status" role="status">Opening AlertaSolar {{ latest_version }}…</p>
+      <a id="launch-btn" class="btn-launch" href="./{{ latest_file }}">Launch AlertaSolar {{ latest_version }}</a>
+      {% else %}
+      <p id="status" role="status">No published AlertaSolar build was found.</p>
+      <a id="launch-btn" class="btn-launch" href="https://github.com/CEF-SOLAR/SOLARALERT">Open GitHub Repository</a>
+      {% endif %}
+      <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0;">
+        Self-contained HTML5/JavaScript application · No installation required
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>3D CME Propagation (P-DBM)</h2>
+        <p>Probabilistic drag-based ensemble modeling with up to 10,000 seeded realizations (P10/P50/P90 arrival estimates) compared against NASA DONKI and WSA-ENLIL baselines.</p>
+      </article>
+      <article class="card">
+        <h2>L1 Solar Wind &amp; Magnetosphere</h2>
+        <p>Real-time NOAA SWPC &amp; NASA telemetry integration, Newell coupling function, Shue magnetopause model, and reconstructed Dst* proxy.</p>
+      </article>
+      <article class="card">
+        <h2>1D Geo-Electrical Context</h2>
+        <p>Global 1° &times; 1° CRUST1.0/LITHO1.0 subsurface stratification with layered Wait (1954) 1D impedance modeling and regional INTERMAGNET/NRCan observatories.</p>
+      </article>
+    </section>
+
+    <footer>
+      <p>
+        Developed by <strong>Carlos Eduardo Francheri</strong> · Open-Source MIT License · 
+        <a href="https://github.com/CEF-SOLAR/SOLARALERT">GitHub Repository &amp; Source Code</a> · 
+        <a href="https://github.com/CEF-SOLAR/SOLARALERT/blob/main/CHANGELOG.md">CHANGELOG</a>
+      </p>
+    </footer>
+  </main>
+
+</body>
+</html>
