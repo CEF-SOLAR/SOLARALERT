@@ -11,7 +11,7 @@ Run AlertaSolar directly in your browser. No installation required.
 **Standalone heliophysical observation, probabilistic CME propagation and experimental geo-electrical situational awareness**  
 **Author — Geologist; independent SCADA developer specializing in solar photovoltaic applications**  
 **Distribution:** Self-contained HTML5/JavaScript · **License:** MIT for original project code; third-party notices retained  
-**Get the application:** Download the latest versioned `AlertaSolar_V5_EN_*.html` file from the [repository root](https://github.com/CEF-SOLAR/SOLARALERT) (do not download `index.html`, which only acts as the web launcher) · [Version history](CHANGELOG.md)
+**Get the application:** Download the latest versioned `AlertaSolar_V*_EN_*.html` file from the [repository root](https://github.com/CEF-SOLAR/SOLARALERT) (use the versioned standalone HTML for local operation) · [Version history](CHANGELOG.md)
 
 ![AlertaSolar: heliophysics, Earth response and critical-infrastructure awareness](assets/images/alertasolar-overview.png)
 

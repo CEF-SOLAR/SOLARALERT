@@ -7,6 +7,23 @@ This log records *publicly published versions*, starting with the original publi
 
 ---
 
+## 6.20 — 2026-12-20
+
+*Distribution:* [English-language standalone HTML](AlertaSolar_V6_EN_6.20.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
+*Status:* Public update.
+
+### Added
+
+* **Solar Disk Monitor:** NOAA synoptic drawing with its original date-and-time panel, active-region and coronal-hole overlays, and solar imagery controls.
+* **CME coronagraph sequences:** On-demand recent and archived observations for SOHO/LASCO C2 and C3 and GOES/CCOR-1. The viewer preserves source observation times and provides playback, running difference, and a selectable base difference.
+* **Coronagraph measurement:** Relative brightness changes, projected position angles, and approximate projected radial speed for compatible registered frames.
+
+### Scientific scope
+
+* Difference maps support visual examination of CME development. Assessing Earth impact also requires the source and observing geometry and the corresponding DONKI and WSA–ENLIL analyses.
+
+---
+
 ## 5.69 — 2026-12-02
 
 *Distribution:* English-language standalone AlertaSolar HTML, version 5.69, uploaded directly to the repository root.
