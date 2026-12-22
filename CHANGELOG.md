@@ -7,9 +7,32 @@ This log records *publicly published versions*, starting with the original publi
 
 ---
 
+## 6.25 — 2026-12-22
+
+*Distribution:* [English-language standalone HTML](AlertaSolar_V6_EN_6.25.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
+*Status:* Public update.
+
+### Changed
+
+* **Mobile PUSH notifications:** Publication now uses a shared, rate-limited Netlify backend, which submits notifications to ntfy.sh using the supported server-side publishing method. No separate installation or Netlify account is required for operators. The application remains a single standalone HTML.
+* **Station identity and activation:** Preserves the existing HELIO-SAT group across version updates within the same browser profile and origin. If browser storage is lost or the origin changes, the existing group can be restored from the phone. A one-time phone confirmation binds the station to the publisher; publication receipts and duplicate suppression are verified by the backend.
+* **PUSH pairing:** Both QR codes are aligned, Android and iPhone pairing instructions are supported, and unnecessary JSON export controls have been removed from the PUSH panel. Android receipt has been confirmed on a physical device; physical iPhone receipt and sound remain to be tested.
+
+### Fixed
+
+* **NOAA Solar Disk Monitor:** Recovers faint, hatched coronal-hole outlines using complementary contrast thresholds, contour stability checks, observed stroke support and duplicate rejection. The original NOAA drawing dated 2026-12-21 15:39 UTC now yields the previously missed central CH 20 and northern polar CH, preserving the southern polar contour. Five historical drawings retained their exact previous contours.
+* **Local PUSH transport:** The publisher accepts standalone file, loopback (localhost/127.0.0.1/IPv6 loopback), and official GitHub Pages origins while retaining station authorization. Improved reporting of transport, HTTP and publisher failures.
+
+### Operational and scientific scope
+
+* The shared free publisher has a protective limit of 160 outgoing attempts per UTC day, including at most 25 new confirmation attempts, across all stations. An ntfy publication receipt does not prove phone delivery or sound. Mobile notices are complementary, not a sole critical alarm channel.
+* Digitized CH contours remain approximate candidates from the NOAA drawing; wider validation across future handwritten maps is necessary. The 15-minute image source check and core HMI and scientific modeling logic are preserved.
+
+---
+
 ## 6.20 — 2026-12-20
 
-*Distribution:* [English-language standalone HTML](AlertaSolar_V6_EN_6.20.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
+*Distribution:* [English-language standalone HTML (historical commit)](https://github.com/CEF-SOLAR/SOLARALERT/blob/f9e811a7af7adde4f1a74c73fe778592f36fc23b/AlertaSolar_V6_EN_6.20.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
 *Status:* Public update.
 
 ### Added
