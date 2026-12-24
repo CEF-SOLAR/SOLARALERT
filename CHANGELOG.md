@@ -7,9 +7,31 @@ This log records *publicly published versions*, starting with the original publi
 
 ---
 
+## 6.31 — 2026-12-24
+
+*Distribution:* [English-language standalone HTML](AlertaSolar_V6_EN_6.31.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
+*Status:* Public update (incorporates intermediate development builds 6.26–6.30).
+
+### Added and improved
+
+* **Solar 3D / Solar Disk Monitor:** Earth-facing spherical projection of current solar imagery on zoom, with alternate-source fallback and background image preloading and 15-minute refresh. The observation timestamp and source remain identified; the unobserved hemisphere is modeled rather than presented as a real observation.
+* **Coronal holes:** Improved recognition of small hatched coronal-hole outlines in the NOAA synoptic drawing.
+* **Coronagraph analysis:** Automated projected-speed estimation when the available sequence and calibration support it; insufficient tracking evidence must not produce a misleading estimate. Existing original, running-difference and base-difference views remain available.
+
+### Fixed
+
+* **Automatic mobile PUSH:** Audited all 17 programmed notification families. Eligible events are retained while phone confirmation is pending; distinct NOAA bulletins are not discarded by pacing; retry and deduplication logic preserve eligible pending messages across reloads. Publication backoff respects server limits, and L1 recovery messages require an accepted degradation event. Existing station identity, pairing, operator preferences and publisher are preserved.
+
+### Validation and scope
+
+* All 17 notification families exercised in an isolated test environment with a simulated publisher. A full-HTML Chromium test also exercised NOAA bulletin polling, pending confirmation, HTTP 429 recovery and reload deduplication. Receipt of the next real automatic alert on a physical handset remains to be verified; publication acceptance alone does not confirm device delivery.
+* Preserves standalone HTML distribution and the existing scientific engines; no adaptive P-DBM model or new solar-axis angle visualization is included in this release.
+
+---
+
 ## 6.25 — 2026-12-22
 
-*Distribution:* [English-language standalone HTML](AlertaSolar_V6_EN_6.25.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
+*Distribution:* [English-language standalone HTML](https://github.com/CEF-SOLAR/SOLARALERT/blob/659ab28678867f55e7ed3b5e769ba14e3f62bb48/AlertaSolar_V6_EN_6.25.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
 *Status:* Public update.
 
 ### Changed
