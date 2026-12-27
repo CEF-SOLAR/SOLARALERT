@@ -7,9 +7,30 @@ This log records *publicly published versions*, starting with the original publi
 
 ---
 
+## 6.47 — 2026-12-27
+
+*Distribution:* [English-language standalone HTML](AlertaSolar_V6_EN_6.47.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
+*Status:* Public update (incorporates intermediate development builds 6.32–6.46).
+
+### Added and improved
+
+* **Solar 3D / Solar Disk Monitor:** Close-up solar imagery below 1 AU, solar halo, camera inclination guide and the 7.25° axial-tilt indicator. The 3D selector offers all 25 Solar Disk Monitor options: 19 full-disk image channels can be projected spherically; six original-geometry products open in the scientific detail viewer. Image descriptions, source/observation labels, loading status, a bounded shared preview cache and exact-frame handoff to the detail view are retained. The automatic default image or its backup is restored after crossing 1 AU and returning.
+* **Coronal holes:** Shared NOAA synoptic-map analysis between the solar detail viewer and 3D projection; pending, unavailable and no-confirmed-trace states are distinguished. Contours remain approximate.
+* **Regional INTERMAGNET chart:** Removes redundant proximity classifications from the legend; the detailed station summary retains English NEARBY/REGIONAL classifications.
+
+### Fixed
+
+* **Solar Disk Monitor request scheduling:** Removes the internal shared four-requests-per-minute quota, global serial transport queue and associated queue notice. Independent requests no longer wait for the shared quota. Resource-level deduplication, the 15-minute scheduled checks, bounded caching, cancellation and progressive retry after failures are preserved. Archive sequences retain their separate pacing.
+
+### Validation and scope
+
+* Controlled sandbox tests verified independent request starts, cancellation, deduplication, retries and solar-visualization regressions; all 16 scripts parsed. The 15 scripts outside the Solar Disk Monitor are byte-identical to internal build 6.46. Real provider availability, live imagery and physical handset delivery must be verified independently. No new numerical P-DBM accuracy claim is made.
+
+---
+
 ## 6.31 — 2026-12-24
 
-*Distribution:* [English-language standalone HTML](AlertaSolar_V6_EN_6.31.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
+*Distribution:* [English-language standalone HTML (historical commit)](https://github.com/CEF-SOLAR/SOLARALERT/blob/843c0cef2b7858db10e17472312ebd24527da78d/AlertaSolar_V6_EN_6.31.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
 *Status:* Public update (incorporates intermediate development builds 6.26–6.30).
 
 ### Added and improved
