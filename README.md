@@ -3,7 +3,7 @@
 
 ### Run AlertaSolar Online
 
-**[Launch AlertaSolar 6.47 — Live Application](https://cef-solar.github.io/SOLARALERT/launch.html)**
+**[Launch AlertaSolar 6.48 — Live Application](https://cef-solar.github.io/SOLARALERT/launch.html)**
 
 Run AlertaSolar directly in your browser. No installation required. The launcher automatically selects the latest published build.
 
@@ -11,7 +11,7 @@ Run AlertaSolar directly in your browser. No installation required. The launcher
 **Standalone heliophysical observation, probabilistic CME propagation and experimental geo-electrical situational awareness**  
 **Author — Geologist; independent SCADA developer specializing in solar photovoltaic applications**  
 **Distribution:** Self-contained HTML5/JavaScript · **License:** MIT for original project code; third-party notices retained  
-**Get the application:** Download the current [AlertaSolar 6.47 standalone HTML](AlertaSolar_V6_EN_6.47.html) from the [repository root](https://github.com/CEF-SOLAR/SOLARALERT) (use the versioned standalone HTML for local operation) · [Version history](CHANGELOG.md)
+**Get the application:** Download the current [AlertaSolar 6.48 standalone HTML](AlertaSolar_V6_EN_6.48.html) from the [repository root](https://github.com/CEF-SOLAR/SOLARALERT) (use the versioned standalone HTML for local operation) · [Version history](CHANGELOG.md)
 
 ![AlertaSolar: heliophysics, Earth response and critical-infrastructure awareness](assets/images/alertasolar-overview.png)
 
@@ -101,7 +101,7 @@ The system offers models and diagnostic displays; **their predictive skill must 
 
 ## Resilience and quick start
 
-1. **Download** the versioned standalone `.html` file directly from the [repository root](https://github.com/CEF-SOLAR/SOLARALERT). Open the file on GitHub and use **Download raw file** (or **Raw** and save it). The current distribution is `AlertaSolar_V6_EN_6.47.html`; the online launcher automatically finds the latest published version.
+1. **Download** the versioned standalone `.html` file directly from the [repository root](https://github.com/CEF-SOLAR/SOLARALERT). Open the file on GitHub and use **Download raw file** (or **Raw** and save it). The current distribution is `AlertaSolar_V6_EN_6.48.html`; the online launcher automatically finds the latest published version.
 2. **Open locally** in a current Chrome or Edge browser. Select the observation point with the map or geographic coordinates.
 3. **Configure NASA access.** The shared `DEMO_KEY` permits limited testing but has strict rate limits. For routine monitoring, obtain a free personal key at [NASA Open APIs](https://api.nasa.gov/) and enter it in the application's **NASA API KEY** field. Never commit private keys to the repository.
 4. **Start the station** and verify data-source status. Local calculations can use retained information during outages, but **offline operation does not create new satellite observations or deliver network notifications**.

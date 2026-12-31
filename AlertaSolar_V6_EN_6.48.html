@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="AlertaSolar: heliophysics observation and early warning system integrating satellite data, NOAA/NASA feeds, CME tracking, P-DBM, and regional INTERMAGNET ground observations.">
-    <meta name="version" content="6.47">
+    <meta name="version" content="6.48">
     <meta name="alertasolar-push-publisher" content="https://alertasolar-push.netlify.app">
-    <meta name="build-timestamp" content="2026-12-27T15:13:14Z">
-    <meta name="artifact-sha256" content="feef64ac007634e6e41f7a516db6252f9422f93bb091454e5f921b74dea71dbf">
+    <meta name="build-timestamp" content="2026-12-30T02:22:53Z">
+    <meta name="artifact-sha256" content="50d4b874f8bb9d28288568e0296973863dc8d60bece34bd7f967dca4c668e921">
     <meta name="artifact-sha256-scope" content="SHA-256 of the complete UTF-8 file normalizing only the artifact-sha256 value to 64 zeros">
     <title>AlertaSolar — Heliophysics Observation and Early Warning</title>
 <!--
-ALERTASOLAR v6.47 · STANDALONE INTERFACE PACKAGE
+ALERTASOLAR v6.48 · STANDALONE INTERFACE PACKAGE
 THIRD-PARTY LICENSES: each component retains its own license; the MIT license of custom code does not relicense external resources.
 Bundled libraries with their original versions: Tailwind CDN standalone,
 marked 11.1.1, KaTeX 0.16.8, Font Awesome Free 6.4.0, Chart.js 4.4.1,
@@ -3145,7 +3145,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                         <i class="fa-solid fa-satellite-dish animate-pulse text-emerald-400"></i> HELIOPHYSICS OBSERVATION AND EARLY WARNING SYSTEM
                     </h2>
                     <p class="text-[11px] text-cyan-200 mt-1 font-mono">Author: Carlos Eduardo Francheri - Geologist | cfrancheri@gmail.com | Licensed under the MIT License</p>
-                    <p class="text-[10px] text-slate-400 font-mono">SOLAR ALERT <span data-artifact-version>v6.47</span> - © 2026 | Licensed under the MIT License</p>
+                    <p class="text-[10px] text-slate-400 font-mono">SOLAR ALERT <span data-artifact-version>v6.48</span> - © 2026 | Licensed under the MIT License</p>
                     <p class="text-xs text-gray-300 mt-1">Continuous solar activity monitoring and early warning of conditions capable of affecting power infrastructure and long conductors.</p>
                 </div>
                 <div class="flex items-center gap-2">
@@ -4109,7 +4109,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                     <i class="fa-solid fa-satellite-dish text-emerald-500 animate-pulse"></i>
                     HELIOPHYSICS OBSERVATION AND EARLY WARNING SYSTEM &#8212; <span class="text-emerald-500" id="sys-status-title" style="font-size:70%;">ONLINE</span>
                 </h1>
-                <p class="text-xs text-gray-400">SOLAR ALERT <span data-artifact-version>v6.47</span> - © 2026 | Licensed under the MIT License</p>
+                <p class="text-xs text-gray-400">SOLAR ALERT <span data-artifact-version>v6.48</span> - © 2026 | Licensed under the MIT License</p>
                 <div id="storage-notices" style="position:fixed;bottom:28px;left:12px;max-width:min(960px,calc(100vw - 24px));z-index:13000;pointer-events:none;">
                     <p id="cme-persistence-warning" hidden role="status" aria-live="polite" class="text-xs text-red-300 font-bold bg-slate-950/95 p-1 rounded"></p>
                     <p id="web-persistence-warning" hidden role="status" aria-live="polite" class="text-xs text-amber-300 font-bold bg-slate-950/95 p-1 rounded"></p>
@@ -17231,7 +17231,7 @@ let isOfflineMode = !navigator.onLine;
         const lat = (resolved ? geometry.lat : fallbackLat) * Math.PI / 180;
         const lon = (resolved ? geometry.lon : fallbackLon) * Math.PI / 180;
         const axis = new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat),
-            Math.cos(lat) * Math.sin(lon)).normalize();
+            -Math.cos(lat) * Math.sin(lon)).normalize();
         const earthAlignment = resolved ? new THREE.Quaternion().setFromAxisAngle(
             new THREE.Vector3(0, 0, 1), -geometry.b0Deg * Math.PI / 180) : new THREE.Quaternion();
         return earthAlignment.multiply(new THREE.Quaternion().setFromUnitVectors(
@@ -20171,7 +20171,7 @@ let isOfflineMode = !navigator.onLine;
         const dir = canRender3D ? new THREE.Vector3(
             Math.cos(latRad) * Math.cos(lonRad),
             Math.sin(latRad),
-            Math.cos(latRad) * Math.sin(lonRad)
+            -Math.cos(latRad) * Math.sin(lonRad)
         ).normalize() : null;
         const quaternion = canRender3D
             ? new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir)
@@ -28481,7 +28481,7 @@ let isOfflineMode = !navigator.onLine;
                         const dir = canRenderUpdated3D ? new THREE.Vector3(
                             Math.cos(latRad) * Math.cos(lonRad),
                             Math.sin(latRad),
-                            Math.cos(latRad) * Math.sin(lonRad)
+                            -Math.cos(latRad) * Math.sin(lonRad)
                         ).normalize() : null;
                         const quaternion = canRenderUpdated3D
                             ? new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir)
@@ -42596,7 +42596,7 @@ const CRUST_LITHO_GRID_BASE64 = Object.freeze({"crustSedimentCentiKm":"lgCWAJYAl
                     <div class="grid md:grid-cols-2 gap-3 text-xs md:text-sm font-sans">
                         <div class="p-3 bg-slate-950/70 border border-slate-800 rounded">
                             <strong class="text-cyan-300 block mb-1">Verifiable identity of this build</strong>
-                            <div>Build identifier: <span class="font-mono" data-artifact-version>v6.47</span></div>
+                            <div>Build identifier: <span class="font-mono" data-artifact-version>v6.48</span></div>
                             <div>Build: <span id="artifact-build-timestamp-display" class="font-mono">N/A</span></div>
                             <div class="mt-1 break-all">SHA-256 normalizado: <code id="artifact-sha256-display" class="font-mono text-[11px] text-emerald-300">N/A</code></div>
                             <p class="text-[11px] text-slate-400 mt-1">When verifying externally, replace only the value of <span class="font-mono">meta[name=artifact-sha256]</span> with 64 zeros before computing SHA-256; this avoids impossible hash self-reference.</p>

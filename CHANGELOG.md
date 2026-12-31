@@ -7,9 +7,15 @@ This log records *publicly published versions*, starting with the original publi
 
 ---
 
+## 6.48 — 2026-12-30
+
+* Fixed some bugs.
+
+---
+
 ## 6.47 — 2026-12-27
 
-*Distribution:* [English-language standalone HTML](AlertaSolar_V6_EN_6.47.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
+*Distribution:* [English-language standalone HTML (historical commit)](https://github.com/CEF-SOLAR/SOLARALERT/blob/54dba795a5d7a2fd64cb748d025900708fbaac1b/AlertaSolar_V6_EN_6.47.html) · [Run online](https://cef-solar.github.io/SOLARALERT/launch.html).
 *Status:* Public update (incorporates intermediate development builds 6.32–6.46).
 
 ### Added and improved
